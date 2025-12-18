@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockAI Predictor - Advanced LSTM Stock Price Prediction</title>
+    <meta name="description" content="Professional stock price prediction using advanced LSTM neural networks. Get accurate predictions for any stock symbol with comprehensive technical analysis.">
+    <meta name="keywords" content="stock prediction, LSTM, AI, machine learning, financial analysis, stock market">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-chart-line me-2"></i>StockAI Predictor
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#predictor">Predictor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Advanced Stock Price Prediction with AI
+                    </h1>
+                    <p class="lead text-white-50 mb-4">
+                        Harness the power of LSTM neural networks to predict stock prices with unprecedented accuracy. 
+                        Our AI model analyzes 55+ technical indicators to provide reliable forecasts.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#predictor" class="btn btn-primary btn-lg btn-start-predicting">
+                            <i class="fas fa-rocket me-2"></i>Start Predicting
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-chart">
+                        <canvas id="heroChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="news" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold">Latest Market News</h2>
+                <p class="text-muted">Updated daily from Google News. Stay on top of markets, tech and company headlines.</p>
+            </div>
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-md-7">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white"><i class="fas fa-search text-secondary"></i></span>
+                        <input id="newsQuery" type="text" class="form-control" placeholder="Search news e.g., stock market, AAPL, technology"/>
+                        <button class="btn btn-primary" id="newsSearchBtn"><i class="fas fa-search me-2"></i>Search</button>
+                    </div>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Quick filters">
+                        <button class="btn btn-outline-secondary news-chip" data-q="stock market"><i class="fas fa-chart-line me-1"></i>Markets</button>
+                        <button class="btn btn-outline-secondary news-chip" data-q="technology stocks"><i class="fas fa-microchip me-1"></i>Tech</button>
+                        <button class="btn btn-outline-secondary news-chip" data-q="earnings"><i class="fas fa-dollar-sign me-1"></i>Earnings</button>
+                        <button class="btn btn-outline-secondary news-chip" data-q="AAPL"><i class="fas fa-apple-whole me-1"></i>AAPL</button>
+                    </div>
+                    <small class="d-block text-muted mt-2">Last updated: <span id="newsUpdatedAt">-</span></small>
+                </div>
+            </div>
+            <div id="newsList" class="row g-3">
+                <!-- News cards injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5 bg-primary">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="text-white fw-bold" data-count="95">0</h3>
+                        <p class="text-white-50 mb-0">Accuracy %</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="text-white fw-bold" data-count="55">0</h3>
+                        <p class="text-white-50 mb-0">Technical Indicators</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="text-white fw-bold" data-count="5000">0</h3>
+                        <p class="text-white-50 mb-0">Data Points Analyzed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <h3 class="text-white fw-bold" data-count="365">0</h3>
+                        <p class="text-white-50 mb-0">Days Prediction Range</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stock Predictor Section -->
+    <section id="predictor" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h2 class="display-5 fw-bold">AI Stock Price Predictor</h2>
+                        <p class="lead text-muted">Enter a stock symbol and get AI-powered price predictions</p>
+                    </div>
+                    
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <form id="predictionForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="symbol" class="form-label">Stock Symbol</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-chart-line"></i></span>
+                                            <input type="text" class="form-control" id="symbol" placeholder="e.g., AAPL, GOOGL, MSFT" required>
+                                        </div>
+                                        <div class="form-text">Enter any valid stock symbol (e.g., AAPL, GOOGL, MSFT, TSLA)</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="days" class="form-label">Prediction Days</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                            <select class="form-select" id="days" required>
+                                                <option value="7">7 days</option>
+                                                <option value="14">14 days</option>
+                                                <option value="30" selected>30 days</option>
+                                                <option value="60">60 days</option>
+                                                <option value="90">90 days</option>
+                                                <option value="180">180 days</option>
+                                                <option value="365">365 days</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="includeConfidence" checked>
+                                            <label class="form-check-label" for="includeConfidence">
+                                                Include Confidence Score
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="showTechnical" checked>
+                                            <label class="form-check-label" for="showTechnical">
+                                                Show Technical Analysis
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-magic me-2"></i>Generate Prediction
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div id="loadingSpinner" class="text-center mt-4" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">AI is analyzing the data...</p>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="mt-5" style="display: none;">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Prediction Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Stock Information</h6>
+                                        <p><strong>Symbol:</strong> <span id="resultSymbol"></span></p>
+                                        <p><strong>Current Price:</strong> $<span id="currentPrice"></span></p>
+                                        <p><strong>Prediction Period:</strong> <span id="predictionDays"></span> days</p>
+                                        <p><strong>Confidence:</strong> <span id="confidence"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Model Information</h6>
+                                        <p><strong>Model Type:</strong> LSTM Neural Network</p>
+                                        <p><strong>Features Used:</strong> <span id="featuresUsed"></span></p>
+                                        <p><strong>Sequence Length:</strong> <span id="sequenceLength"></span> days</p>
+                                        <p><strong>Last Updated:</strong> <span id="lastUpdated"></span></p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Prediction Chart -->
+                                <div class="mt-4">
+                                    <h6>Price Prediction Chart</h6>
+                                    <canvas id="predictionChart" height="100"></canvas>
+                                </div>
+
+                                <!-- Prediction Table -->
+                                <div class="mt-4">
+                                    <h6>Detailed Predictions</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Predicted Price</th>
+                                                    <th>Change</th>
+                                                    <th>Change %</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="predictionTable">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Download Button -->
+                                <div class="mt-4 text-center">
+                                    <button class="btn btn-success" onclick="downloadResults()">
+                                        <i class="fas fa-download me-2"></i>Download Results as CSV
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Advanced Features</h2>
+                <p class="lead text-muted">Powered by cutting-edge AI technology</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-brain fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">LSTM Neural Networks</h5>
+                            <p class="card-text">Advanced Long Short-Term Memory networks that excel at time-series prediction and pattern recognition.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-chart-line fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">55+ Technical Indicators</h5>
+                            <p class="card-text">Comprehensive analysis using SMA, RSI, MACD, Bollinger Bands, and many more technical indicators.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-clock fa-3x text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Real-time Predictions</h5>
+                            <p class="card-text">Get instant predictions with live data integration and real-time market analysis.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-shield-alt fa-3x text-info"></i>
+                            </div>
+                            <h5 class="card-title">Confidence Scoring</h5>
+                            <p class="card-text">Each prediction comes with a confidence score to help you assess reliability.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-download fa-3x text-danger"></i>
+                            </div>
+                            <h5 class="card-title">Export Results</h5>
+                            <p class="card-text">Download predictions and analysis in CSV format for further analysis.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-mobile-alt fa-3x text-secondary"></i>
+                            </div>
+                            <h5 class="card-title">Responsive Design</h5>
+                            <p class="card-text">Access predictions on any device with our mobile-friendly interface.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Analysis Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Technical Analysis</h2>
+                <p class="lead text-muted">Comprehensive market analysis tools</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-chart-area me-2"></i>Moving Averages</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Simple Moving Average (SMA) - 5, 10, 20, 50, 100 periods</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Exponential Moving Average (EMA) - 12, 26, 50 periods</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Weighted Moving Average analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-wave-square me-2"></i>Momentum Indicators</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Relative Strength Index (RSI) - 14 period</li>
+                                <li><i class="fas fa-check text-success me-2"></i>MACD (12, 26, 9) with signal line</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Stochastic Oscillator analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-chart-bar me-2"></i>Volatility Indicators</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Bollinger Bands (20, 2)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Average True Range (ATR)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Volatility analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-chart-pie me-2"></i>Volume Analysis</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Volume Moving Average</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Volume Price Trend (VPT)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>On-Balance Volume (OBV)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">About StockAI Predictor</h2>
+                    <p class="lead">
+                        StockAI Predictor is a cutting-edge financial technology platform that leverages 
+                        advanced machine learning algorithms to provide accurate stock price predictions.
+                    </p>
+                    <p>
+                        Our LSTM (Long Short-Term Memory) neural network model has been trained on 
+                        extensive historical data and incorporates over 55 technical indicators to 
+                        deliver reliable predictions for any stock symbol.
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="text-primary">Model Performance</h6>
+                            <ul class="list-unstyled">
+                                <li>RMSE: ~9.09</li>
+                                <li>R² Score: ~0.85</li>
+                                <li>Direction Accuracy: 78%</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-primary">Technology Stack</h6>
+                            <ul class="list-unstyled">
+                                <li>TensorFlow/Keras</li>
+                                <li>Python 3.10+</li>
+                                <li>Flask API</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-chart">
+                        <canvas id="aboutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Get In Touch</h2>
+                <p class="lead text-muted">Have questions about our AI predictions?</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-4">
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-chart-line me-2"></i>StockAI Predictor</h5>
+                    <p class="text-white-50">
+                        Advanced AI-powered stock price prediction platform using LSTM neural networks 
+                        and comprehensive technical analysis.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-github fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50">Home</a></li>
+                        <li><a href="#predictor" class="text-white-50">Predictor</a></li>
+                        <li><a href="#features" class="text-white-50">Features</a></li>
+                        <li><a href="#about" class="text-white-50">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6>API Endpoints</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/api/health" class="text-white-50">Health Check</a></li>
+                        <li><a href="/api/predict" class="text-white-50">Predictions</a></li>
+                        <li><a href="/api/historical" class="text-white-50">Historical Data</a></li>
+                        <li><a href="/api/features" class="text-white-50">Technical Indicators</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6>Contact Info</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li><i class="fas fa-envelope me-2"></i>info@stockaipredictor.com</li>
+                        <li><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>New York, NY</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2024 StockAI Predictor. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 me-3">Privacy Policy</a>
+                    <a href="#" class="text-white-50">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

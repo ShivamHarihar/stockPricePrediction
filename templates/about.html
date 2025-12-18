@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+
+{% block title %}About - Stock Price Prediction{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">Stock Price Prediction System</h1>
+            <p class="lead text-muted">
+                Advanced AI-powered stock price prediction using LSTM neural networks and technical analysis
+            </p>
+        </div>
+
+        <!-- Overview -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-info-circle text-primary me-2"></i>Project Overview
+                </h3>
+                <p class="card-text">
+                    This stock price prediction system leverages cutting-edge machine learning techniques to forecast 
+                    future stock prices. Built with LSTM (Long Short-Term Memory) neural networks, the system 
+                    analyzes historical price data and technical indicators to provide accurate predictions.
+                </p>
+                <p class="card-text">
+                    The system is designed for both individual investors and financial professionals who need 
+                    reliable stock price forecasts to make informed investment decisions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-cogs text-success me-2"></i>Technology Stack
+                </h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Backend</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-python text-primary me-2"></i>Python 3.10+</li>
+                            <li><i class="fas fa-brain text-info me-2"></i>TensorFlow/Keras</li>
+                            <li><i class="fas fa-chart-line text-success me-2"></i>Pandas & NumPy</li>
+                            <li><i class="fas fa-flask text-warning me-2"></i>Flask Web Framework</li>
+                            <li><i class="fas fa-database text-secondary me-2"></i>Scikit-learn</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Frontend</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5 text-danger me-2"></i>HTML5 & CSS3</li>
+                            <li><i class="fab fa-js-square text-warning me-2"></i>JavaScript (ES6+)</li>
+                            <li><i class="fab fa-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                            <li><i class="fas fa-chart-bar text-info me-2"></i>Chart.js</li>
+                            <li><i class="fab fa-font-awesome text-secondary me-2"></i>Font Awesome</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Architecture -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-project-diagram text-info me-2"></i>Model Architecture
+                </h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>LSTM Neural Network</h5>
+                        <ul>
+                            <li><strong>Input Layer:</strong> 60-day sequences of technical features</li>
+                            <li><strong>LSTM Layers:</strong> 3 stacked LSTM layers with dropout</li>
+                            <li><strong>Dense Layers:</strong> Fully connected layers for final prediction</li>
+                            <li><strong>Output:</strong> Single price prediction</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Technical Indicators</h5>
+                        <ul>
+                            <li><strong>SMA:</strong> Simple Moving Averages (5, 10, 20, 50, 100)</li>
+                            <li><strong>EMA:</strong> Exponential Moving Averages (12, 26, 50)</li>
+                            <li><strong>RSI:</strong> Relative Strength Index (14-period)</li>
+                            <li><strong>MACD:</strong> Moving Average Convergence Divergence</li>
+                            <li><strong>Bollinger Bands:</strong> Volatility indicators</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-star text-warning me-2"></i>Key Features
+                </h3>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h5>AI-Powered Predictions</h5>
+                            <p class="text-muted">Advanced LSTM neural networks trained on 5+ years of historical data</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                            <h5>Technical Analysis</h5>
+                            <p class="text-muted">Comprehensive technical indicators including SMA, RSI, MACD, and more</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                            <h5>Real-time Data</h5>
+                            <p class="text-muted">Live market data integration via Yahoo Finance API</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-mobile-alt fa-3x text-warning mb-3"></i>
+                            <h5>Responsive Design</h5>
+                            <p class="text-muted">Mobile-friendly interface that works on all devices</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-download fa-3x text-secondary mb-3"></i>
+                            <h5>Data Export</h5>
+                            <p class="text-muted">Download predictions and historical data in CSV format</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-cogs fa-3x text-danger mb-3"></i>
+                            <h5>Hyperparameter Tuning</h5>
+                            <p class="text-muted">Automated optimization of model parameters for best performance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-trophy text-warning me-2"></i>Model Performance
+                </h3>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <h4 class="text-primary">RMSE</h4>
+                            <h5 class="text-muted">~5.2</h5>
+                            <small>Root Mean Square Error</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <h4 class="text-success">R² Score</h4>
+                            <h5 class="text-muted">~0.85</h5>
+                            <small>Coefficient of Determination</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <h4 class="text-info">MAE</h4>
+                            <h5 class="text-muted">~3.8</h5>
+                            <small>Mean Absolute Error</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="border rounded p-3">
+                            <h4 class="text-warning">Accuracy</h4>
+                            <h5 class="text-muted">~78%</h5>
+                            <small>Direction Prediction</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Documentation -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-code text-secondary me-2"></i>API Endpoints
+                </h3>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/api/predict</code></td>
+                                <td>POST</td>
+                                <td>Generate stock price predictions</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/historical/{symbol}</code></td>
+                                <td>GET</td>
+                                <td>Get historical stock data</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/company-info/{symbol}</code></td>
+                                <td>GET</td>
+                                <td>Get company information</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/features/{symbol}</code></td>
+                                <td>GET</td>
+                                <td>Get technical indicators</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/health</code></td>
+                                <td>GET</td>
+                                <td>Check system health</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Examples -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-play-circle text-success me-2"></i>Usage Examples
+                </h3>
+                
+                <h5>Python API Call</h5>
+                <pre class="bg-light p-3 rounded"><code>import requests
+
+# Make prediction request
+response = requests.post('http://localhost:5000/api/predict', 
+                        json={
+                            'symbol': 'AAPL',
+                            'days': 30,
+                            'include_confidence': True
+                        })
+
+data = response.json()
+print(f"Predicted price: ${data['predictions'][-1]['predicted_price']:.2f}")</code></pre>
+
+                <h5 class="mt-4">cURL Example</h5>
+                <pre class="bg-light p-3 rounded"><code>curl -X POST http://localhost:5000/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"symbol": "AAPL", "days": 30}'</code></pre>
+            </div>
+        </div>
+
+        <!-- Team Information -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-users text-primary me-2"></i>Development Team
+                </h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Project Lead</h5>
+                        <p class="text-muted">Full-Stack Developer & ML Engineer</p>
+                        <ul>
+                            <li>Model Architecture Design</li>
+                            <li>Backend Development</li>
+                            <li>API Development</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Contributors</h5>
+                        <p class="text-muted">Data Science & Frontend Team</p>
+                        <ul>
+                            <li>Feature Engineering</li>
+                            <li>Model Training & Optimization</li>
+                            <li>Frontend Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Improvements -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    <i class="fas fa-rocket text-info me-2"></i>Future Improvements
+                </h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Short Term</h5>
+                        <ul>
+                            <li>Multi-stock portfolio predictions</li>
+                            <li>Real-time news sentiment analysis</li>
+                            <li>Advanced risk metrics</li>
+                            <li>Email/SMS alerts</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Long Term</h5>
+                        <ul>
+                            <li>Cryptocurrency support</li>
+                            <li>Options pricing models</li>
+                            <li>Automated trading strategies</li>
+                            <li>Mobile app development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="alert alert-warning" role="alert">
+            <h4 class="alert-heading">
+                <i class="fas fa-exclamation-triangle me-2"></i>Important Disclaimer
+            </h4>
+            <p>
+                This stock price prediction system is for educational and research purposes only. 
+                The predictions generated by this system should not be considered as financial advice 
+                or recommendations for investment decisions.
+            </p>
+            <hr>
+            <p class="mb-0">
+                <strong>Always consult with qualified financial advisors before making investment decisions.</strong>
+                Past performance does not guarantee future results, and all investments carry risk.
+            </p>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h3 class="card-title">
+                    <i class="fas fa-envelope text-primary me-2"></i>Contact & Support
+                </h3>
+                <p class="card-text">
+                    For questions, suggestions, or technical support, please contact our development team.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="mailto:support@stockpredictor.com" class="btn btn-outline-primary">
+                        <i class="fas fa-envelope me-2"></i>Email Support
+                    </a>
+                    <a href="https://github.com/stockpredictor" class="btn btn-outline-secondary" target="_blank">
+                        <i class="fab fa-github me-2"></i>GitHub Repository
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+

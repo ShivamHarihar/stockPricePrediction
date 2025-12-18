@@ -1,0 +1,51 @@
+services:
+  # Flask Web Service
+  - type: web
+    name: stock-predictor-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python train_model.py --symbol AAPL --period 2y
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: MODEL_PATH
+        value: models/lstm_model.h5
+      - key: SCALER_PATH
+        value: models/scaler.pkl
+      - key: FEATURE_SCALER_PATH
+        value: models/feature_scaler.pkl
+      - key: LOG_LEVEL
+        value: INFO
+
+  # Streamlit Dashboard Service
+  - type: web
+    name: stock-predictor-dashboard
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: MODEL_PATH
+        value: models/lstm_model.h5
+      - key: SCALER_PATH
+        value: models/scaler.pkl
+      - key: FEATURE_SCALER_PATH
+        value: models/feature_scaler.pkl
+
+
+
+
+
+
+
