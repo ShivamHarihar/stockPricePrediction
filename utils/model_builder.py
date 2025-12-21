@@ -599,10 +599,41 @@ class LSTMPredictor:
                 self.scaler_type = metadata['scaler_type']
                 logger.info("Model metadata loaded")
             
+            # Verify everything was loaded
+            if self.model is None:
+                raise ValueError(f"Model file not found at {model_path}")
+            
+            if self.scaler is None:
+                # Try to look for scaler in the same directory as model if not found
+                alt_scaler_path = os.path.join(os.path.dirname(model_path), "scaler.pkl")
+                if os.path.exists(alt_scaler_path):
+                     with open(alt_scaler_path, 'rb') as f:
+                        self.scaler = pickle.load(f)
+                     logger.info(f"Target scaler loaded from {alt_scaler_path}")
+                else:
+                    logger.warning(f"Target scaler not found at {scaler_path}")
+            
+            if self.feature_scaler is None:
+                 # Try to look for feature scaler in the same directory
+                alt_fs_path = os.path.join(os.path.dirname(model_path), "feature_scaler.pkl")
+                if os.path.exists(alt_fs_path):
+                     with open(alt_fs_path, 'rb') as f:
+                        self.feature_scaler = pickle.load(f)
+                     logger.info(f"Feature scaler loaded from {alt_fs_path}")
+                else:
+                    logger.warning(f"Feature scaler not found at {feature_scaler_path}")
+
+            if self.model is None or self.scaler is None:
+                 raise ValueError("Model or scaler failed to load")
+
             logger.info("Model and scalers loaded successfully")
             
         except Exception as e:
             logger.error(f"Error loading model: {str(e)}")
+            # Reset state on failure
+            self.model = None
+            self.scaler = None
+            self.feature_scaler = None
             raise
 
 

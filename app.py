@@ -62,7 +62,8 @@ def _safe_initialize():
             APP_INITIALIZED = True
 
 # Initialize immediately to support WSGI servers that don't run __main__
-_safe_initialize()
+# _safe_initialize() - Moved to bottom of file
+
 
 
 def load_model():
@@ -89,6 +90,7 @@ def load_model():
             return True
     except Exception as e:
         logger.error(f"Error loading model: {str(e)}")
+        predictor = None
         return False
 
 
@@ -273,8 +275,10 @@ def predict():
         
         # Check if model is loaded; try lazy-load once
         baseline_fallback = False
-        if predictor is None:
-            logger.warning("Predictor not initialized. Attempting lazy model load...")
+        # Check if model is loaded; try lazy-load once
+        baseline_fallback = False
+        if predictor is None or predictor.model is None:
+            logger.warning("Predictor not fully initialized. Attempting lazy model load...")
             if not load_model():
                 logger.warning("Model load failed. Will use baseline fallback predictions.")
                 baseline_fallback = True
@@ -661,9 +665,13 @@ def initialize_app():
         raise
 
 
+
+# Initialize immediately to support WSGI servers that don't run __main__
+_safe_initialize()
+
 if __name__ == '__main__':
     # Initialize the application
-    _safe_initialize()
+    # _safe_initialize() call is now above to support WSGI deployment too
     
     # Get configuration from environment
     debug = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
